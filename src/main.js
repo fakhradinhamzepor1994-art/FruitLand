@@ -1,5 +1,17 @@
 
 import './style.css';
+import { createClient } from '@supabase/supabase-js';
+
+const SUPABASE_URL = 'آدرس واقعی Project URL';
+const SUPABASE_KEY = 'کلید واقعی Publishable';
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+window.supabase = supabase;
+
 
 const categories = ['همه', 'سیب', 'گیلاس', 'آلبالو', 'هلو', 'زردآلو', 'آلو', 'گردو', 'گلابی'];
 
