@@ -1,0 +1,9 @@
+
+{
+  "appId": "com.fruitland.market",
+  "appName": "سرزمین میوه",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
