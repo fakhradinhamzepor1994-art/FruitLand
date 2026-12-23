@@ -4,7 +4,7 @@ import { createClient } from '@supabase/supabase-js';
 
 // اتصال Supabase
 const SUPABASE_URL = 'https://sqtnlubppjagdwoedqoo.supabase.co';
-const SUPABASE_KEY = 'کلید واقعی Publishable خودت را اینجا قرار بده';
+const SUPABASE_KEY =' sb_publishable_TdieGMJhMzxAVghNrfjE-g_E8JeTLb3 ';
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 window.supabase = supabase;
