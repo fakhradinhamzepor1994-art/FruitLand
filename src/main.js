@@ -624,7 +624,55 @@ async function verifyLoginCode() {
     ? 'کد تأیید نشد: ' + error.message
     : 'ورود با موفقیت انجام شد.';
 }
-Object.assign(window, {
+Object.assign(window, {async function sendLoginCode() {
+  const phoneInput = document.getElementById('loginPhone');
+  const message = document.getElementById('loginMessage');
+
+  let phone = phoneInput.value.trim();
+
+  if (phone.startsWith('09')) {
+    phone = '+98' + phone.slice(1);
+  } else if (phone.startsWith('9')) {
+    phone = '+98' + phone;
+  }
+
+  if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+    message.textContent = 'شماره موبایل را با پیش‌شماره کشور وارد کن.';
+    return;
+  }
+
+  message.textContent = 'در حال ارسال کد...';
+
+  const { error } = await supabase.auth.signInWithOtp({ phone });
+
+  if (error) {
+    message.textContent = 'خطا: ' + error.message;
+    return;
+  }
+
+  phoneInput.value = phone;
+  document.getElementById('loginOtp').style.display = 'block';
+  document.getElementById('verifyLoginBtn').style.display = 'block';
+  message.textContent = 'کد پیامکی ارسال شد.';
+}
+
+async function verifyLoginCode() {
+  const phone = document.getElementById('loginPhone').value.trim();
+  const token = document.getElementById('loginOtp').value.trim();
+  const message = document.getElementById('loginMessage');
+
+  message.textContent = 'در حال بررسی کد...';
+
+  const { error } = await supabase.auth.verifyOtp({
+    phone,
+    token,
+    type: 'sms'
+  });
+
+  message.textContent = error
+    ? 'کد تأیید نشد: ' + error.message
+    : 'ورود با موفقیت انجام شد.';
+}
   changeTab,
   chooseCategory,
   searchNow,
