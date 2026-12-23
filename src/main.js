@@ -258,6 +258,31 @@ function accountPage() {
     <div class="account-card">
       <div class="account-icon">♙</div>
       <h3>به سرزمین میوه خوش آمدی</h3>
+      <p>برای ورود یا ثبت‌نام، شماره موبایل خود را وارد کن.</p>
+      <input id="loginPhone" type="tel" placeholder="مثلاً 09123456789">
+      <button onclick="sendLoginCode()">دریافت کد پیامکی</button>
+      <input id="loginOtp" type="text" inputmode="numeric" placeholder="کد پیامکی" style="display:none">
+      <button id="verifyLoginBtn" onclick="verifyLoginCode()" style="display:none">تأیید کد و ورود</button>
+      <p id="loginMessage"></p>
+    </div>
+
+    <div class="account-menu">
+      <button onclick="showMyListings()">📦 آگهی‌های من</button>
+      <button onclick="changeTab('favorites')">♡ علاقه‌مندی‌ها</button>
+      <button onclick="showNotice('تنظیمات زبان در نسخه چندزبانه فعال می‌شود.')">🌐 زبان برنامه</button>
+      <button onclick="showNotice('سرزمین میوه؛ بازار محصولات باغی')">ℹ️ درباره ما</button>
+    </div>
+  `;
+}
+  return `
+    <section class="page-heading">
+      <span class="eyebrow">حساب کاربری</span>
+      <h2>حساب من</h2>
+    </section>
+
+    <div class="account-card">
+      <div class="account-icon">♙</div>
+      <h3>به سرزمین میوه خوش آمدی</h3>
       <p>برای استفاده از امکانات حساب کاربری، در نسخه بعد ثبت‌نام را تکمیل می‌کنیم.</p>
       <button onclick="showNotice('سیستم ورود و ثبت‌نام در مرحله اتصال سرور فعال می‌شود.')">
         ورود و ثبت‌نام
